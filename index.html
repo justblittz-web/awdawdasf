@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northstar Web Studio - Custom Websites Built to Convert</title>
+<meta name="description" content="Fast, mobile-first custom websites for businesses, brands and creators, with direct human support from concept to launch.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8FAFC;--ink:#0F172A;--blue:#2563EB;--line:#E2E8F0;--mut:#475569}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 16px/1.65 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.15;letter-spacing:-.025em}
+h1{font-size:clamp(2.3rem,6vw,4.4rem);font-weight:800;max-width:17ch}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800}
+h3{font-size:1.2rem}
+[tabindex="-1"]:focus{outline:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.w{max-width:1140px;margin:auto;padding:0 24px}
+header{position:sticky;top:0;z-index:9;background:rgba(248,250,252,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.logo{border:0;background:none;font:800 1.08rem 'Plus Jakarta Sans',system-ui,sans-serif;white-space:nowrap}
+.logo span{color:var(--blue)}
+.links{display:flex;gap:4px}
+.links button{border:0;background:none;border-radius:99px;padding:8px 13px;font-weight:500;font-size:.92rem;transition:background .2s,color .2s}
+.links button:hover{color:var(--blue)}
+.links button[aria-current="page"]{background:#DBEAFE;color:#1D4ED8;font-weight:600}
+.links .drawer-cta{display:none}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:8px;padding:12px 22px;font-weight:600;font-size:.94rem;text-align:center;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(37,99,235,.25)}
+.dark{background:var(--ink);border-color:var(--ink)}
+.ghost{background:transparent;color:var(--ink);border-color:#94A3B8}
+.burger{display:none;border:1px solid var(--line);background:#fff;border-radius:8px;width:44px;height:44px;font-size:1.25rem}
+main{min-height:calc(100vh - 73px)}
+.view{min-height:calc(100vh - 73px);padding:72px 0;animation:in .2s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.hero{background:radial-gradient(#cbd5e1 1px,transparent 1px) 0 0/28px 28px}
+.lead{font-size:1.15rem;color:var(--mut);max-width:58ch;margin:22px 0 30px}
+.sub{color:var(--mut);max-width:64ch;margin:14px 0 40px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(3,1fr)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:14px;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(15,23,42,.09)}
+.card p{color:var(--mut)}
+.card ul{padding-left:18px;font-size:.93rem;flex:1}
+.highlights{margin-top:56px}
+.banner{margin-top:24px;background:var(--ink);color:#fff;border-radius:16px;padding:36px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+svg{width:40px;height:40px;fill:none;stroke:var(--blue);stroke-width:2;flex:none}
+.ui{border-radius:10px;padding:20px;min-height:270px;border:1px solid var(--line);display:flex;flex-direction:column;gap:12px;font-size:.82rem}
+.ui b{font-size:1.45rem;line-height:1.2}
+.bar{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:auto}
+.tiles i{font-style:normal;border:1px solid currentColor;border-radius:6px;padding:10px}
+.swatches{display:flex;gap:6px}
+.swatches i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #94A3B8}
+.u0{background:#FAF9F6;color:#292524}.u0 b{font-family:Georgia,serif;font-weight:400;font-size:1.8rem;margin:20px 0}
+.u1{background:#0F172A;color:#E2E8F0}.u1 b{color:#60A5FA}
+.u2{background:#43261B;color:#FDE7C8}.u2 .tiles i{background:#7C3F25;border:0}
+.u3{background:#EFF6FF;color:#1E3A5F}.u3 .tiles i{background:#fff}
+.switch{display:flex;width:max-content;max-width:100%;gap:4px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:99px}
+.switch button{border:0;background:none;color:var(--mut);border-radius:99px;padding:9px 16px;font-weight:600;font-size:.9rem}
+.switch button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.center{margin:0 auto 32px}
+.price{font:800 2.7rem 'Plus Jakarta Sans',system-ui,sans-serif;transition:opacity .18s,transform .18s}
+.price.out{opacity:0;transform:translateY(6px)}
+.pop{border:2px solid var(--blue);box-shadow:0 18px 44px rgba(37,99,235,.15)}
+.tag{align-self:flex-start;background:var(--blue);color:#fff;border-radius:99px;padding:2px 12px;font-size:.8rem;font-weight:600}
+.num{font:800 2.2rem 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--blue)}
+.mail{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;overflow-wrap:anywhere}
+.mail a{display:block;font-weight:600;font-size:1.12rem;color:var(--blue);margin-bottom:14px}
+.mail p{margin-top:18px;color:var(--mut)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}
+label,.label{display:block;font-weight:600;font-size:.88rem}
+.full{grid-column:1/-1}
+input,select,textarea{width:100%;margin-top:6px;padding:12px;border:1px solid #CBD5E1;border-radius:8px;background:#fff;font:inherit;font-size:1rem;color:inherit}
+:focus-visible{outline:3px solid #60A5FA;outline-offset:2px}
+footer{background:var(--ink);color:#CBD5E1;padding:36px 0;border-top:1px solid #334155}
+footer .row{justify-content:space-between;gap:20px}
+footer button{border:0;background:none}
+[hidden]{display:none!important}
+@media(max-width:1100px){
+.burger{display:block}
+nav>.btn{margin-left:auto}
+.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#fff;padding:12px 24px 20px;border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(15,23,42,.12);max-height:calc(100vh - 72px);overflow:auto}
+.links.open{display:flex}
+.links button{text-align:left;padding:12px 16px;font-size:1rem}
+}
+@media(max-width:900px){.grid,.two{grid-template-columns:1fr}.view{padding:52px 0}}
+@media(max-width:560px){
+nav>.btn{display:none}
+.links .drawer-cta{display:block;text-align:center}
+form{grid-template-columns:1fr}
+.w{padding:0 18px}
+.card{padding:22px}
+.banner{padding:26px}
+}
+html{scroll-padding-bottom:110px}
+footer{padding-bottom:120px}
+.pager{grid-column:1/-1;margin-top:48px;border:1px solid var(--line);border-radius:14px;padding:14px 18px;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pager .prev{border:0;background:none;color:var(--mut);font-weight:600;padding:10px 0}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:40;display:flex;gap:4px;padding:6px;width:max-content;max-width:calc(100% - 16px);background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:99px;box-shadow:0 12px 32px rgba(15,23,42,.18)}
+.dock button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 13px;border:0;background:none;border-radius:99px;font-size:.82rem;font-weight:600}
+.dock button[aria-current="page"]{background:#0047AB;color:#fff}
+.dock svg{width:18px;height:18px;stroke:currentColor}
+@media(max-width:700px){
+.dock{width:calc(100% - 16px);gap:0;padding:5px;border-radius:24px}
+.dock button{flex:1;min-width:0;flex-direction:column;gap:2px;padding:6px 0;font-size:.62rem;border-radius:18px}
+}
+@media(max-width:1100px){.links{max-height:calc(100vh - 176px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><nav class="w" aria-label="Main">
+<button type="button" class="logo" data-go="home"><span>✦</span> Northstar Web Studio</button>
+<div class="links" id="menu">
+<button type="button" data-go="home" data-tab aria-current="page">Home</button>
+<button type="button" data-go="services" data-tab>Services</button>
+<button type="button" data-go="styles" data-tab>Site Styles</button>
+<button type="button" data-go="pricing" data-tab>Pricing</button>
+<button type="button" data-go="process" data-tab>Process</button>
+<button type="button" data-go="contact" data-tab>Contact</button>
+<button type="button" class="btn dark drawer-cta" data-go="contact">Start Your Project</button>
+</div>
+<button type="button" class="btn dark" data-go="contact">Start Your Project</button>
+<button type="button" class="burger" id="burger" aria-label="Open menu" aria-controls="menu" aria-expanded="false">☰</button>
+</nav></header>
+
+<main>
+<section class="view hero" id="home"><div class="w">
+<h1 tabindex="-1">Custom Websites Built for Any Vision, Crafted to Convert.</h1>
+<p class="lead">We design and build fast, mobile-first custom websites shaped around your industry and business goals, with direct human support from concept to launch.</p>
+<div class="row"><button type="button" class="btn" data-go="contact">Get a Free Quote</button><button type="button" class="btn ghost" data-go="pricing">View Pricing</button></div>
+<div class="grid highlights">
+<article class="card"><h3>Fast 3-to-5 Day Delivery</h3><p>Starter sites are ready in 3 days and many small business builds in 5. Larger projects get an agreed timeline before we begin.</p></article>
+<article class="card"><h3>Mobile-First & Custom Built</h3><p>Every page is designed for the phone first, then refined for tablets and desktops around your brand.</p></article>
+<article class="card"><h3>Direct Human Support</h3><p>You talk directly with the people building your site, from the first message through launch day.</p></article>
+</div>
+<div class="banner"><div><h3>Ready to put your business online?</h3><span>Send a rough outline and get a reply within 24 hours.</span></div><button type="button" class="btn" data-go="contact">Start Your Project</button></div>
+</div></section>
+
+<section class="view" id="services" hidden><div class="w">
+<h2 tabindex="-1">Websites we build</h2>
+<p class="sub">Whatever you sell, serve or create, your site is planned around what visitors need to do next.</p>
+<div class="grid" id="svc"></div>
+</div></section>
+
+<section class="view" id="styles" hidden><div class="w">
+<h2 tabindex="-1">Site styles we can build</h2>
+<p class="sub">Four sample concepts to start the conversation. We adapt color, type and layout to your brand.</p>
+<div class="two" id="sty"></div>
+</div></section>
+
+<section class="view" id="pricing" hidden><div class="w">
+<h2 tabindex="-1">Clear flat-rate pricing</h2>
+<p class="sub">No monthly agency retainers. Your scope and price are agreed before work begins. Domain and hosting fees are paid directly to your chosen provider.</p>
+<div class="switch center" role="group" aria-label="Choose currency"><button type="button" data-cur="USD" aria-pressed="true">USD $</button><button type="button" data-cur="GBP" aria-pressed="false">GBP £</button><button type="button" data-cur="INR" aria-pressed="false">INR ₹</button></div>
+<div class="grid" id="price" aria-live="polite"></div>
+</div></section>
+
+<section class="view" id="process" hidden><div class="w">
+<h2 tabindex="-1">Three steps to launch</h2>
+<p class="sub">You always know what happens next. Timelines start once we have your content.</p>
+<div class="grid">
+<article class="card"><span class="num">01</span><h3>Share Your Goals & Content</h3><p>Tell us about your business, audience and favorite styles, then send your text, logo and photos.</p><ul><li>Confirmed project scope</li><li>Page list and content checklist</li><li>Fixed quote and timeline</li></ul><strong>Usually 1 day</strong></article>
+<article class="card"><span class="num">02</span><h3>Custom Design & Responsive Build</h3><p>We design your layout and build it for phones, tablets and desktops.</p><ul><li>Custom visual design</li><li>Working responsive pages</li><li>Private preview link</li></ul><strong>3 days for Starter, 5-14 days for larger builds</strong></article>
+<article class="card"><span class="num">03</span><h3>Review, Domain Setup & Launch</h3><p>You review and request changes. We polish and put the site live.</p><ul><li>Agreed revisions</li><li>Domain connection help</li><li>Live site and handover notes</li></ul><strong>1-3 days, depending on feedback</strong></article>
+</div>
+<p style="margin-top:36px"><button type="button" class="btn" data-go="contact">Start Step 1</button></p>
+</div></section>
+
+<section class="view" id="contact" hidden><div class="w two" style="gap:48px">
+<div>
+<h2 tabindex="-1">Tell us what you want to build</h2>
+<p class="sub">Share your idea, goals and timing. A rough outline is plenty.</p>
+<div class="mail">
+<a href="mailto:gurukanumuri@gmail.com">gurukanumuri@gmail.com</a>
+<button type="button" class="btn ghost" id="copy">Copy Email</button>
+<span id="copied" role="status"></span>
+<p><strong>24-hour reply guarantee.</strong> Every inquiry gets a personal reply within 24 hours.</p>
+</div>
+</div>
+<form id="form">
+<label>Name<input name="name" required autocomplete="name" pattern=".*\S.*"></label>
+<label>Email Address<input name="email" type="email" required autocomplete="email"></label>
+<label>Website Type<select name="type" id="type" required><option value="">Choose a type</option></select></label>
+<label>Pricing Tier<select name="tier" id="tier" required><option value="">Choose a tier</option></select></label>
+<div class="full"><span class="label">Currency</span><div class="switch" role="group" aria-label="Quote currency"><button type="button" data-cur="USD" aria-pressed="true">USD $</button><button type="button" data-cur="GBP" aria-pressed="false">GBP £</button><button type="button" data-cur="INR" aria-pressed="false">INR ₹</button></div></div>
+<label class="full">Preferred Style<select name="style" id="style"><option>Open to suggestions</option></select></label>
+<label class="full">Project Details<textarea name="details" rows="5" required minlength="20" placeholder="What does your business do, and what should the site help visitors do? (at least 20 characters)"></textarea></label>
+<div class="full"><button type="submit" class="btn">Open Email Draft</button><p id="status" role="status" style="margin-top:10px">This opens a pre-filled draft in your email app. Press send there to reach us.</p></div>
+</form>
+</div></section>
+</main>
+
+<footer><div class="w row"><strong>Northstar Web Studio</strong><a href="mailto:gurukanumuri@gmail.com">gurukanumuri@gmail.com</a><button type="button" data-go="services">Services</button><button type="button" data-go="pricing">Pricing</button><button type="button" data-go="contact">Contact</button></div></footer>
+
+<nav class="dock" aria-label="Quick page switch">
+<button type="button" data-go="home" data-tab aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v11h14V10"/></svg>Home</button>
+<button type="button" data-go="services" data-tab><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Services</button>
+<button type="button" data-go="styles" data-tab><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg>Styles</button>
+<button type="button" data-go="pricing" data-tab><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h8l10 10-7 7L3 11zM7 8h1"/></svg>Pricing</button>
+<button type="button" data-go="process" data-tab><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Process</button>
+<button type="button" data-go="contact" data-tab><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Contact</button>
+</nav>
+
+<script>
+const $=id=>document.getElementById(id);
+const all=q=>document.querySelectorAll(q);
+const services=[
+['Business & Local Service Websites','Fast, credible sites for clinics, law firms, contractors, salons and local businesses.',['Service and location pages','Lead capture forms','Booking request flows'],'<path d="M5 35V15L20 5l15 10v20zM15 35V23h10v12"/>'],
+['E-Commerce & Online Stores','High-converting storefronts that make browsing and buying simple.',['Organized product catalog','Cart drawer and variant selectors','Direct checkout integration'],'<path d="M7 13h26l-3 22H10zM14 16V9a6 6 0 0112 0v7"/>'],
+['Portfolios, Agencies & Personal Brands','Editorial layouts that give your work and story room to stand out.',['Project galleries and case studies','Press and feature sections','Client inquiry form'],'<path d="M5 5h18v30H5zM27 5h8v13h-8zM27 22h8v13h-8z"/>'],
+['SaaS, Startups & Product Landing Pages','Focused launch pages that explain your product and prompt action.',['Feature breakdowns','Pricing comparison tables','Interactive FAQ accordions'],'<path d="M20 4l16 9-16 9-16-9zM4 21l16 9 16-9M4 28l16 9 16-9"/>'],
+['Restaurants, Cafes & Hospitality Sites','Mobile-first pages that bring guests from the menu to your door.',['Easy-to-read digital menus','Table reservation requests','Hours, location and 1-tap ordering links'],'<circle cx="20" cy="20" r="15"/><circle cx="20" cy="20" r="7"/>'],
+['Custom Web Applications & Directories','Multi-page builds and tools shaped around your exact workflow.',['Searchable resource hubs','Custom interactive tools','Structured multi-page architecture'],'<path d="M5 5h12v12H5zM23 5h12v12H23zM5 23h12v12H5zM23 23h12v12H23z"/>']];
+const styles=[
+['Minimalist Editorial & Luxury','Generous whitespace, serif and sans pairing and calm hierarchy for boutiques, clinics and studios.','Maison Liren','Collection · Visit','Quietly considered skin care.',['Consult','Rituals','Journal'],['#FAF9F6','#D6CFC4','#292524']],
+['High-Velocity Conversion & Tech','Bold dark contrast, crisp metric callouts and structured features for startups and service providers.','Relaygrid','Product · Pricing','Dispatch every job in minutes.',['Live map','12 min ETA','Auto alerts'],['#0F172A','#60A5FA','#E2E8F0']],
+['Warm Hospitality & Tactile Commerce','Earth tones, menu filters and thumb-friendly ordering drawers for cafes and makers.','Ember & Oat','Menu · Order','Slow mornings, baked fresh.',['Breads','Coffee','Your bag'],['#43261B','#7C3F25','#FDE7C8']],
+['Modern Corporate & Trust-Focused','Clean grids, clear service pillars, client testimonial blocks and streamlined inquiry forms.','Harbor & Vale','Services · Contact','Advice you can plan around.',['Strategy','Tax','Client words'],['#1E3A5F','#2563EB','#EFF6FF']]];
+const plans=[
+['Starter',{USD:'$199',GBP:'£159',INR:'₹4,999'},'1-3 pages','Landing pages, personal brands and local service businesses.',['Custom responsive design','Mobile optimization','WhatsApp and email lead integration','Basic SEO setup','3-day delivery']],
+['Growth',{USD:'$349',GBP:'£279',INR:'₹9,999'},'Up to 6 pages','Established businesses, clinics, restaurants and boutiques.',['Everything in Starter','Custom multi-section architecture','Interactive menu or service catalog','Domain and hosting setup assistance','Speed optimization','2 rounds of revisions']],
+['Flagship',{USD:'$599+',GBP:'£479+',INR:'₹19,999+'},'Full storefront or custom build','E-commerce brands, multi-location businesses and custom web tools.',['Product and order drawer flows','Custom interactive features','Priority support','End-to-end launch setup','Fixed quote before we start']]];
+
+const list=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+$('svc').innerHTML=services.map(([t,d,l,i])=>`<article class="card"><svg viewBox="0 0 40 40" aria-hidden="true">${i}</svg><h3>${t}</h3><p>${d}</p>${list(l)}<button type="button" class="btn ghost" data-go="contact" data-type="${t}">Request This Build</button></article>`).join('');
+$('sty').innerHTML=styles.map(([t,d,n,m,h,c,p],i)=>`<article class="card"><div class="ui u${i}" role="img" aria-label="${t} preview"><div class="bar"><span>${n}</span><span>${m}</span></div><b>${h}</b><div class="tiles">${c.map(x=>`<i>${x}</i>`).join('')}</div></div><div class="swatches" aria-hidden="true">${p.map(x=>`<i style="background:${x}"></i>`).join('')}</div><h3>${t}</h3><p>${d}</p><button type="button" class="btn ghost" data-go="contact" data-style="${t}">Build in This Style</button></article>`).join('');
+$('price').innerHTML=plans.map(([t,p,s,d,l],i)=>`<article class="card${i===1?' pop':''}">${i===1?'<span class="tag">Most Popular</span>':''}<h3>${t}</h3><div class="price">${p.USD}</div><strong>${s}</strong><p>${d}</p>${list(l)}<button type="button" class="btn${i===1?'':' ghost'}" data-go="contact" data-tier="${t}">Choose Plan</button></article>`).join('');
+
+services.forEach(s=>$('type').add(new Option(s[0])));
+$('type').add(new Option('Something else'));
+const tierOptions=plans.map(([t,p])=>{const o=new Option(`${t} - ${p.USD}`,t);$('tier').add(o);return o});
+$('tier').add(new Option('Not sure yet'));
+styles.forEach(s=>$('style').add(new Option(s[0])));
+
+const pages=[['home','Home'],['services','Services'],['styles','Site Styles'],['pricing','Pricing'],['process','Process'],['contact','Contact']];
+pages.forEach(([id],i)=>{
+  const [prev,prevName]=pages[(i+5)%6],[next,nextName]=pages[(i+1)%6];
+  $(id).querySelector('.w').insertAdjacentHTML('beforeend',`<div class="pager"><button type="button" class="prev" data-go="${prev}">&lt;- Previous: ${prevName}</button><button type="button" class="btn" data-go="${next}">Continue to ${nextName} -&gt;</button></div>`);
+});
+
+let currency='USD',timer;
+function setCurrency(c){
+  currency=c;
+  all('[data-cur]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cur===c));
+  tierOptions.forEach((o,i)=>o.textContent=`${plans[i][0]} - ${plans[i][1][c]}`);
+  const prices=all('.price');
+  prices.forEach(el=>el.classList.add('out'));
+  clearTimeout(timer);
+  timer=setTimeout(()=>prices.forEach((el,i)=>{el.textContent=plans[i][1][c];el.classList.remove('out')}),180);
+}
+
+function setMenu(open){
+  $('menu').classList.toggle('open',open);
+  $('burger').setAttribute('aria-expanded',open);
+  $('burger').setAttribute('aria-label',open?'Close menu':'Open menu');
+  $('burger').textContent=open?'✕':'☰';
+}
+
+function show(view){
+  all('.view').forEach(s=>s.hidden=s.id!==view);
+  all('[data-tab]').forEach(b=>b.dataset.go===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  setMenu(false);
+  $(view).querySelector('h1,h2').focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+
+function remember(method,view){
+  try{history[method]({view},'',location.pathname+location.search)}catch(e){}
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(b&&b.dataset.cur)setCurrency(b.dataset.cur);
+  if(b&&b.id==='burger')return setMenu(!$('menu').classList.contains('open'));
+  if(b&&b.dataset.go){
+    ['type','tier','style'].forEach(k=>{if(b.dataset[k])$(k).value=b.dataset[k]});
+    if(!history.state||history.state.view!==b.dataset.go)remember('pushState',b.dataset.go);
+    show(b.dataset.go);
+  }else if(!e.target.closest('header'))setMenu(false);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('menu').classList.contains('open')){setMenu(false);$('burger').focus()}});
+window.addEventListener('popstate',e=>show(e.state&&e.state.view||'home'));
+remember('replaceState','home');
+
+$('copy').onclick=async()=>{
+  const email='gurukanumuri@gmail.com';
+  let ok=true;
+  try{await navigator.clipboard.writeText(email)}catch(e){
+    const t=document.createElement('textarea');
+    t.value=email;document.body.append(t);t.select();
+    ok=document.execCommand('copy');t.remove();
+  }
+  $('copied').textContent=ok?' Copied!':' Select the address above to copy it';
+  setTimeout(()=>$('copied').textContent='',2500);
+};
+
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  const f=Object.fromEntries(new FormData(e.target));
+  const tier=$('tier').selectedOptions[0].textContent;
+  const body=`Name: ${f.name.trim()}\nEmail: ${f.email}\nWebsite type: ${f.type}\nPricing tier: ${tier}\nCurrency: ${currency}\nPreferred style: ${f.style}\n\nProject details:\n${f.details}`;
+  location.href=`mailto:gurukanumuri@gmail.com?subject=${encodeURIComponent('Project inquiry from '+f.name.trim())}&body=${encodeURIComponent(body)}`;
+  $('status').textContent='Your draft should now be open. Press send to finish. If nothing opened, email gurukanumuri@gmail.com directly.';
+};
+</script>
+</body>
+</html>
